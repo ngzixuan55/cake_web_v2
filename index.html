@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handmade Cakes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 頂部導覽列：純淨大廠美學結構 -->
+  <header class="site-header">
+    <div class="header-container">
+      <h1 id="brand-logo" class="brand-title">Uncle Kang</h1>
+      
+      <div class="header-controls">
+        <!-- 1. 頂級 SVG 地球語言按鈕 -->
+        <div class="icon-menu-wrapper">
+          <button class="icon-trigger-btn" onclick="toggleDropdown('lang-dropdown', event)" id="btn-svg-lang"></button>
+          <div id="lang-dropdown" class="dropdown-menu">
+            <button id="btn-lang-zh" class="dropdown-item" onclick="switchLanguage('zh')">繁體中文</button>
+            <button id="btn-lang-en" class="dropdown-item" onclick="switchLanguage('en')">English</button>
+            <button id="btn-lang-ms" class="dropdown-item" onclick="switchLanguage('ms')">Melayu</button>
+          </div>
+        </div>
+
+        <!-- 2. 頂級 SVG 調色盤主題按鈕 -->
+        <div class="icon-menu-wrapper">
+          <button class="icon-trigger-btn" onclick="toggleDropdown('theme-dropdown', event)" id="btn-svg-theme"></button>
+          <div id="theme-dropdown" class="dropdown-menu">
+            <button class="dropdown-item" onclick="setTheme('warm')">日系溫暖 (Warm Cheese)</button>
+            <button class="dropdown-item" onclick="setTheme('minimal')">高級白金 (White Gold)</button>
+            <button class="dropdown-item" onclick="setTheme('dark')">高級暗黑 (Dark Gold)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 最新活動 -->
+    <section id="announcement-section" class="info-block announcement-block">
+      <p id="announcement-text"></p>
+    </section>
+
+    <!-- 蛋糕展示網格 -->
+    <section id="product-grid" class="product-grid"></section>
+
+    <!-- 顧客好評 -->
+    <section id="reviews-section" class="info-block reviews-block">
+      <h2 class="section-title" data-i18n-zh="💡 顧客好評推薦" data-i18n-en="💡 Customer Reviews" data-i18n-ms="💡 Ulasan Pelanggan">💡 顧客好評推薦</h2>
+      <div id="reviews-list" class="reviews-list"></div>
+      <p class="review-hint" data-i18n-zh="👉 更多真實留言歡迎至我們的社群平台查看" data-i18n-en="👉 Check our social posts for more lovely comments" data-i18n-ms="👉 Lawati laman sosial kami untuk lebih banyak ulasan">👉 更多真實留言歡迎至我們的社群平台查看</p>
+    </section>
+
+    <!-- 關於我們 -->
+    <section id="about-section" class="info-block about-block">
+      <h2 class="section-title" data-i18n-zh="🍰 關於我們" data-i18n-en="🍰 About Us" data-i18n-ms="🍰 Mengenai Kami">🍰 關於我們</h2>
+      <p id="about-story-text" class="about-text"></p>
+      <div id="social-links-bottom" class="social-circle-container"></div>
+    </section>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

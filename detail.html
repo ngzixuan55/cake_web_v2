@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 頂部導覽列：完美對齊首頁，內嵌大廠級返回鈕與獨立選單 Icon -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="header-left-group" style="display: flex; align-items: center; gap: 12px;">
+        <!-- 精緻的圓形箭頭返回鈕 -->
+        <button class="icon-trigger-btn back-trigger-btn" onclick="window.location.href='index.html'">←</button>
+        <h1 id="brand-logo" class="brand-title">Uncle Kang</h1>
+      </div>
+      
+      <div class="header-controls">
+        <!-- 1. 🌐 語言切換浮空選單 -->
+        <div class="icon-menu-wrapper">
+          <button class="icon-trigger-btn" onclick="toggleDropdown('lang-dropdown', event)" id="btn-svg-lang"></button>
+          <div id="lang-dropdown" class="dropdown-menu">
+            <button id="btn-lang-zh" class="dropdown-item" onclick="switchLanguage('zh')">繁體中文</button>
+            <button id="btn-lang-en" class="dropdown-item" onclick="switchLanguage('en')">English</button>
+            <button id="btn-lang-ms" class="dropdown-item" onclick="switchLanguage('ms')">Melayu</button>
+          </div>
+        </div>
+
+        <!-- 2. 🎨 風格主題浮空選單 -->
+        <div class="icon-menu-wrapper">
+          <button class="icon-trigger-btn" onclick="toggleDropdown('theme-dropdown', event)" id="btn-svg-theme"></button>
+          <div id="theme-dropdown" class="dropdown-menu">
+            <button class="dropdown-item" onclick="setTheme('warm')">日系溫暖 (Warm)</button>
+            <button class="dropdown-item" onclick="setTheme('minimal')">高級白金 (White Gold)</button>
+            <button class="dropdown-item" onclick="setTheme('dark')">高級暗黑 (Dark Gold)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 蛋糕大圖與四張小圖切換，以及詳細文字將由 JavaScript 自動塞入此處 -->
+    <div id="product-detail-container" class="detail-wrapper"></div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

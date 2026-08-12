@@ -1,0 +1,429 @@
+/* ==========================================
+   1. 大廠旗艦級色彩體系與超清晰層次陰影
+   ========================================= */
+/* 風格 A: 日系溫暖風 (淡焙麥芽底色 + 厚牛乳白卡片 + 焦糖雙軌線框) */
+:root, html[data-theme="warm"] {
+  --bg-color: #F4EFE6;        /* 溫潤的麥芽奶茶底色 */
+  --card-bg: #FFFFFF;         /* 純白卡片，層次極其鮮明 */
+  --text-main: #362210;       
+  --text-muted: #80634C;      
+  --accent-color: #B58B59;    
+  --btn-color: #25D366;       
+  --shadow-style: 0 6px 16px rgba(54, 34, 16, 0.04);
+  --card-border: 1px solid rgba(181, 139, 89, 0.25); /* 焦糖金質感線框，徹底打破死白 */
+}
+
+/* 風格 B: 高級白金風 (大理石冷鈦灰底色 + 30px重晶體懸浮發光陰影 + 香檳金邊邊) */
+html[data-theme="minimal"] {
+  --bg-color: #EAEDF1;        /* 華為/三星旗艦級冷霧大理石灰 */
+  --card-bg: #FFFFFF;         /* 純白內容面板 */
+  --text-main: #141619;       
+  --text-muted: #60666C;      
+  --accent-color: #C2A35D;    
+  --btn-color: #141619;
+  /* 擴散範圍達 30px 的大廠懸浮重力陰影，讓白色區域像懸浮方塊一樣清晰 */
+  --shadow-style: 0 12px 30px rgba(194, 163, 93, 0.12), 0 4px 10px rgba(0, 0, 0, 0.03);
+  --card-border: 1px solid rgba(194, 163, 93, 0.22); /* 香檳鉑金極細邊框 */
+}
+
+/* 風格 C: 高級暗黑風 (保持完美的黑金神作) */
+html[data-theme="dark"] {
+  --bg-color: #121212;        
+  --card-bg: #1E1E1E;         
+  --text-main: #E2E4E6;       
+  --text-muted: #969BA0;      
+  --accent-color: #D4AF37;    
+  --btn-color: #D4AF37;
+  --shadow-style: 0 8px 25px rgba(0, 0, 0, 0.4);
+  --card-border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* ==========================================
+   2. 通用框架與奢華漸層寶石 Icon 選單
+   ========================================= */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: background 0.3s, color 0.3s;
+}
+
+.site-header {
+  padding: 14px 20px;
+  background: var(--card-bg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  transition: background 0.3s;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+
+.header-controls {
+  display: flex;
+  gap: 14px;
+}
+
+.icon-menu-wrapper {
+  position: relative;
+}
+
+/* 頂部漸層寶石圖標按鈕基底 */
+.icon-trigger-btn {
+  background: var(--bg-color);
+  border: 1px solid rgba(0,0,0,0.02);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.icon-trigger-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-trigger-btn:hover {
+  transform: scale(1.08);
+  background: var(--card-bg);
+}
+
+/* ==========================================
+   3. 浮空下拉選單與官方社群圓鈕樣式
+   ========================================= */
+.dropdown-menu {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+  padding: 6px;
+  display: none; 
+  flex-direction: column;
+  min-width: 155px;
+  z-index: 150;
+  border: var(--card-border);
+}
+
+.dropdown-menu.open {
+  display: flex;
+}
+
+.dropdown-item {
+  background: none;
+  border: none;
+  padding: 11px 16px;
+  text-align: left;
+  color: var(--text-main);
+  font-size: 13.5px;
+  cursor: pointer;
+  border-radius: 9px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-item:hover {
+  background: var(--bg-color);
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.about-block {
+  margin-top: 35px;
+  border-top: 2px solid var(--accent-color);
+}
+
+.about-text {
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.social-circle-container {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.social-circle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;      
+  height: 42px;     
+  border-radius: 50%; 
+  transition: transform 0.2s, filter 0.2s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.social-circle-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-circle-btn:hover {
+  transform: scale(1.1) translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* 全球社群標準官方配色 */
+.btn-instagram   { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.btn-facebook    { background: #1877F2; }
+.btn-tiktok      { background: #000000; }
+.btn-xiaohongshu { background: #FE2C55; }
+.btn-threads     { background: #000000; }
+.btn-youtube     { background: #FF0000; }
+
+/* ==========================================
+   4. 響應式網格與資訊卡片結構
+   ========================================= */
+.container {
+  padding: 24px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.info-block, .product-card {
+  box-shadow: var(--shadow-style); 
+  border: var(--card-border);       
+}
+
+.product-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1; 
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 14px;
+}
+
+.product-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 14.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.price {
+  color: var(--accent-color);
+  font-weight: bold;
+  margin: 6px 0;
+  font-size: 15.5px;
+}
+
+.specs {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.info-block {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.announcement-block {
+  border-left: 4px solid var(--accent-color);
+  text-align: left;
+}
+
+.announcement-block p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.section-title {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-item {
+  border-bottom: 1px dashed var(--text-muted);
+  padding-bottom: 10px;
+  text-align: left;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-item strong {
+  font-size: 13px;
+  color: var(--accent-color);
+}
+
+.review-item p {
+  margin: 5px 0 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-main);
+}
+
+.review-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+.detail-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .detail-wrapper {
+    flex-direction: row;
+  }
+  .detail-gallery, .detail-content {
+    flex: 1;
+  }
+}
+
+.main-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  border: var(--card-border);
+}
+
+.thumb-list {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumb-img {
+  width: calc(25% - 8px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.6;
+  border: var(--card-border);
+}
+
+.thumb-img.active, .thumb-img:hover {
+  opacity: 1;
+  border: 2px solid var(--accent-color);
+}
+
+.detail-content {
+  text-align: left;
+}
+
+.detail-content h2 {
+  margin-top: 0;
+}
+
+.detail-price {
+  color: var(--accent-color);
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.detail-specs {
+  background: var(--bg-color);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 15px 0;
+  border: var(--card-border);
+}
+
+.detail-specs p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.detail-text {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.whatsapp-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--btn-color);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+}
